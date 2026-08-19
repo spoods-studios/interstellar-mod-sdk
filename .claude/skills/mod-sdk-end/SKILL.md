@@ -8,8 +8,9 @@ allowed-tools: Read, Bash, Grep, Glob, Write, Edit
 # /mod-sdk-end — Close session
 
 Lean session-close for a dormant stub repo. No stamp file, no STATUS.md
-bump, no devlog pipeline — just a session log entry, an optional decision
-capture, and a commit.
+bump — just a session log entry, an optional decision capture, and a commit.
+(Devlog publishing is NOT here: it lives in /mod-sdk-implement
+post-flight step 3e — studio Decision Log D-AJ.)
 
 ## When to invoke
 
@@ -85,12 +86,22 @@ unless this session changed the repo's state — activation, milestone open/clos
 status shift. The script fills branch + date and commits ONLY the board file to
 the studio repo. Skipped on `--discard`.
 
+### Step 4.6 — Coupled-phase owed state (Session Pairing Protocol — D-AH/D-AI)
+
+If this session did phase work on a phase declared in an active org
+manifest's "Coupled phases" table: check the coordination file
+(`.planning/research/<PEER>-COORDINATION.md`) for checkpoint payloads
+promised this session but not yet landed there. Anything owed gets written
+now or named in the session log's `Next:` line — never left only in peer
+message history. Skip silently when no coupling or nothing owed.
+
 ### Step 5 — Report
 
 ```
 Session log: vault/learnings/sessions.md — 1 entry added
 Decision: <vault/decisions/<file>.md written, or "none">
 Commit: <sha> "<message>" — unpushed (no push per policy)
+Coupled: <owed payloads landed / named in Next, or omit line>
 ```
 
 ## Rules
